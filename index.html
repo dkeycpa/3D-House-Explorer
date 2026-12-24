@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Briarwood Estate • Free roam</title>
+    <title>Briarwood Estate • Cheese Heist</title>
     <style>
       * {
         box-sizing: border-box;
@@ -179,12 +179,17 @@
         border-top: 16px solid #207567;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-BHAticT8.js"></script>
+    <script type="module" crossorigin src="./assets/index-Cll-sVMp.js"></script>
   </head>
   <body>
     <main>
       <header>
-        <small>FREE ROAM</small>
+        <small id="mission">Find the cheese</small>
+        <div id="warning" style="color: #ff9275"></div>
+        <div
+          id="danger"
+          style="height: 4px; background: #f75f47; width: 0"
+        ></div>
         <h2>Briarwood Estate</h2>
         <div id="zone"></div>
         <div id="equipment"></div>
@@ -201,6 +206,23 @@
         aria-label="Estate map and player position"
       ></canvas>
 
+      <section
+        id="result"
+        hidden
+        style="
+          position: absolute;
+          top: 42%;
+          left: 50%;
+          transform: translateX(-50%);
+          padding: 23px;
+          background: #132333f5;
+          border-radius: 16px;
+          text-align: center;
+        "
+      >
+        <h2 id="outcome"></h2>
+        R / Hold X · New run
+      </section>
       <span id="aim" hidden>⊕</span>
       <div id="pass" hidden>
         BRIARWOOD　/　VISITOR<br /><br />Alex Reed　 ·　 0342<br />Grounds &amp;
@@ -227,7 +249,7 @@
       <button><b>2　Fake ID</b><br />F / LT shows the visitor pass</button>
       <button>
         <b>3　Tranquilizer dart pistol · <span id="ammo">5/5</span></b
-        ><br />Center the reticle and press F / LT · 10 m range<br />4s delay ·
+        ><br />Aim until green and press F / LT · 10 m range<br />4s delay ·
         60–180s asleep
       </button>
       <button id="practice">Add practice guard at front gate</button>
