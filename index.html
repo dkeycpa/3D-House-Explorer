@@ -3,11 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Cedar House • Walkthrough</title>
+    <title>The Great Cheese Heist</title>
     <style>
+      * {
+        box-sizing: border-box;
+      }
       body {
         margin: 0;
-        background: #172321;
+        background: #161929;
         color: white;
         font: 14px system-ui;
         overflow: hidden;
@@ -15,75 +18,116 @@
       canvas {
         display: block;
       }
-      header,
-      footer,
-      #hint,
-      #dot {
-        position: absolute;
+      main {
+        position: fixed;
+        inset: 0;
         pointer-events: none;
+        background: radial-gradient(ellipse, transparent 51%, #10132555);
       }
       header,
       footer,
-      #hint {
-        background: #14211fe8;
-        border: 1px solid #ffffff35;
+      #prompt,
+      section {
+        position: absolute;
+        background: #101b29ec;
+        border: 1px solid #fff3;
+        box-shadow: 0 5px 25px #07132040;
         border-radius: 14px;
-        padding: 14px 20px;
+        padding: 14px 19px;
       }
       header {
-        left: 24px;
-        top: 24px;
+        left: 2vw;
+        top: 3vh;
+        max-width: 58vw;
+      }
+      small,
+      b {
+        color: #ffcf59;
       }
       small {
-        color: #efc692;
-        letter-spacing: 3px;
-        font-weight: bold;
+        font: bold 12px monospace;
+        letter-spacing: 2px;
       }
       h2 {
-        font: 26px Georgia;
-        margin: 5px 0 0;
+        font-size: clamp(17px, 2vw, 25px);
+        margin: 5px 0;
+      }
+      #zone {
+        color: #c9d7dc;
+        font-size: 13px;
+      }
+      #meter {
+        height: 4px;
+        background: #ffffff29;
+        margin-top: 11px;
+      }
+      #alarm {
+        height: 100%;
+        background: #ff634e;
+        width: 0;
+      }
+      #map {
+        position: absolute;
+        right: 2vw;
+        top: 3vh;
+        width: min(32vw, 33vh, 268px);
+        border-radius: 50%;
+        box-shadow: 0 4px 20px #0006;
       }
       footer,
-      #hint,
-      #dot {
+      #prompt,
+      section {
         left: 50%;
-        transform: translate(-50%, -50%);
+        transform: translateX(-50%);
         text-align: center;
+        width: max-content;
+        max-width: 95%;
       }
       footer {
-        bottom: 0;
-        width: max-content;
-        max-width: 85%;
-        line-height: 2;
+        bottom: 2vh;
+        font-size: 13px;
+        padding: 10px 16px;
+        line-height: 1.7;
       }
-      b {
-        color: #ffce92;
+      #prompt {
+        top: 30%;
+        font-weight: bold;
+        color: #ffdb68;
       }
-      #hint {
-        top: 28%;
+      section {
+        top: 45%;
+        padding: 26px 46px;
       }
-      #dot {
-        top: 50%;
-        width: 5px;
-        height: 5px;
-        background: white;
-        border-radius: 50%;
-        box-shadow: 0 0 4px black;
+      h1 {
+        margin: 8px;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-O7Apm9oY.js"></script>
+    <script type="module" crossorigin src="./assets/index-DrkTc5OR.js"></script>
   </head>
   <body>
-    <header>
-      <small>01 / CEDAR HOUSE</small>
-      <h2 id="room">Great room</h2>
-    </header>
-
-    <div hidden id="hint"></div>
-    <footer>
-      <b id="look">Click to look around</b> &nbsp; · &nbsp; WASD move &nbsp; ·
-      &nbsp; Arrows look &nbsp; · &nbsp; E door &nbsp; · &nbsp; Shift run &nbsp;
-      · &nbsp; V view · R reset
-    </footer>
+    <main>
+      <header>
+        <small>THE GREAT CHEESE HEIST</small>
+        <h2 id="task"></h2>
+        <div id="zone"></div>
+        <div id="meter"><div id="alarm"></div></div>
+      </header>
+      <canvas
+        id="map"
+        width="512"
+        height="512"
+        aria-label="Radar showing guards, vision and objective"
+      ></canvas>
+      <div id="prompt" hidden></div>
+      <section hidden>
+        <small>BRIARWOOD ESTATE</small>
+        <h1></h1>
+        Press R to play again
+      </section>
+      <footer>
+        <b>WASD</b> Move　 <b>Click / ↑↓←→</b> Look　 <b>Shift</b> Run　
+        <b>E</b> Take　 <b>V</b> View　 <b>R</b> Restart
+      </footer>
+    </main>
   </body>
 </html>
