@@ -75,8 +75,73 @@
         padding: 10px 16px;
         line-height: 1.7;
       }
+      button,
+      dialog {
+        color: white;
+        background: #132333;
+        border: 1px solid #ffffff42;
+        border-radius: 10px;
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        padding: 6px 11px;
+        pointer-events: auto;
+      }
+      button:hover,
+      button:focus-visible {
+        background: #315345;
+      }
+      #setup {
+        margin-left: 10px;
+        color: #91efbf;
+      }
+      dialog {
+        padding: 24px;
+        width: min(92vw, 430px);
+        box-shadow: 0 12px 50px #0006;
+      }
+      dialog::backdrop {
+        background: #081422a6;
+      }
+      dialog p {
+        color: #c3d9df;
+        line-height: 1.5;
+      }
+      #status {
+        color: #91efbf;
+      }
+      dialog label {
+        display: block;
+        padding: 10px;
+        border-radius: 7px;
+        margin: 5px 0;
+      }
+      dialog label:focus-within {
+        background: #264454;
+        outline: 1px solid #91efbf;
+      }
+      input {
+        accent-color: #91efbf;
+      }
+      input[type="range"] {
+        width: 100%;
+        display: block;
+        margin: 10px 0 0;
+      }
+      output {
+        float: right;
+        color: #ffcf59;
+      }
+      #done {
+        background: #91efbf;
+        color: #142838;
+        width: 100%;
+        padding: 10px;
+        font-weight: bold;
+      }
     </style>
-    <script type="module" crossorigin src="./assets/index-BGqEG-xq.js"></script>
+    <script type="module" crossorigin src="./assets/index-BLxSoXNT.js"></script>
   </head>
   <body>
     <main>
@@ -93,9 +158,32 @@
       ></canvas>
 
       <footer>
-        <b>WASD</b> Move　 <b>Click / ↑↓←→</b> Look　 <b>Shift</b> Run　
-        <b>V</b> View　 <b>R</b> Reset
+        <span id="hints">
+          <b>WASD</b> Move　 <b>Click / ↑↓←→</b> Look　 <b>Shift</b> Run　
+          <b>V</b> View　 <b>R</b> Reset </span
+        ><button id="setup">Controller · C</button>
       </footer>
     </main>
+    <dialog aria-labelledby="padTitle" id="padDialog">
+      <small>BRIARWOOD ESTATE</small>
+      <h2 id="padTitle">Xbox controller</h2>
+      <p id="status"></p>
+      <p>
+        <b>Left stick</b> Move　 <b>Right stick</b> Look<br /><b>RT</b> Run　
+        <b>Y</b> Change view　 <b>A</b> Level camera<br /><b>Hold X</b> Return
+        to gate　 <b>Menu ☰</b> Settings
+      </p>
+      <label
+        >Look sensitivity <output id="speedText"></output
+        ><input id="speed" type="range" min="25" max="200" step="5" value="100"
+      /></label>
+      <label
+        >Stick dead zone <output id="deadText"></output
+        ><input id="dead" type="range" min="5" max="40" step="1" value="16"
+      /></label>
+      <label><input id="invert" type="checkbox" /> Invert vertical look</label>
+      <p>D-pad ↑↓ selects · ←→ adjusts · A toggles</p>
+      <button id="done">Back to game · B</button>
+    </dialog>
   </body>
 </html>
