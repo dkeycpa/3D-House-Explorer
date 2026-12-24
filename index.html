@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cedar House • Walkthrough</title>
+    <style>
+      body {
+        margin: 0;
+        background: #172321;
+        color: white;
+        font: 14px system-ui;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+      header,
+      footer,
+      #hint,
+      #dot {
+        position: absolute;
+        pointer-events: none;
+      }
+      header,
+      footer,
+      #hint {
+        background: #14211fe8;
+        border: 1px solid #ffffff35;
+        border-radius: 14px;
+        padding: 14px 20px;
+      }
+      header {
+        left: 24px;
+        top: 24px;
+      }
+      small {
+        color: #efc692;
+        letter-spacing: 3px;
+        font-weight: bold;
+      }
+      h2 {
+        font: 26px Georgia;
+        margin: 5px 0 0;
+      }
+      footer,
+      #hint,
+      #dot {
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+      }
+      footer {
+        bottom: 0;
+        width: max-content;
+        max-width: 85%;
+        line-height: 2;
+      }
+      b {
+        color: #ffce92;
+      }
+      #hint {
+        top: 28%;
+      }
+      #dot {
+        top: 50%;
+        width: 5px;
+        height: 5px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 4px black;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <small>01 / CEDAR HOUSE</small>
+      <h2 id="room">Great room</h2>
+    </header>
+
+    <div hidden id="hint"></div>
+    <footer>
+      <b id="look">Click to look around</b> &nbsp; · &nbsp; WASD move &nbsp; ·
+      &nbsp; Arrows look &nbsp; · &nbsp; E door &nbsp; · &nbsp; Shift run &nbsp;
+      · &nbsp; V view · R reset
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
